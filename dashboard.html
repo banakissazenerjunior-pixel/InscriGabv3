@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Directeur | InscriGab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-dashboard">
+
+<div class="dashboard-layout" id="dashboard-ecole">
+
+  <!-- MENU A GAUCHE -->
+  <aside class="sidebar">
+    <a href="index.html" class="logo">Inscri<span>Gab</span></a>
+    <div class="ecole-nom"><span id="nom-ecole-menu">Chargement...</span><br><small>Directeur</small></div>
+
+    <ul>
+      <li class="active"><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="eleves.html">Élèves</a></li>
+      <li><a href="dossiers.html">Dossiers</a></li>
+      <li><a href="paiements.html">Paiements</a></li>
+      <li><a href="scolarite.html">Scolarités</a></li>
+      <li><a href="depenses.html">Dépenses</a></li>
+      <li><a href="bilan.html">Bilan</a></li>
+      <li><a href="mon-abonnement.html">Mon abonnement</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="parametres.html">Paramètres</a></li>
+      <li><a href="index.html">🏠 Accueil du site</a></li>
+    </ul>
+
+    <p style="margin-top:30px;"><small id="nom-directeur-menu">Directeur</small></p>
+    <button type="button" id="btn-deconnexion">Se déconnecter</button>
+  </aside>
+
+  <!-- CONTENU DIRECTEUR : accueil repensé -->
+  <main class="contenu dashboard-home" id="dashboard-home">
+    <header class="dash-topbar">
+      <div class="dash-topbar-copy">
+        <span class="dash-eyebrow">ESPACE DE DIRECTION</span>
+        <h1 id="bonjour-directeur">Bonjour</h1>
+        <p id="info-ecole">Chargement de votre établissement...</p>
+      </div>
+      <a class="dash-settings-link" href="parametres.html" aria-label="Ouvrir les paramètres">⚙ <span>Paramètres</span></a>
+    </header>
+
+    <section class="dash-hero">
+      <div class="dash-hero-copy">
+        <span class="dash-hero-label">VOTRE ÉTABLISSEMENT, EN UN COUP D’ŒIL</span>
+        <h2>Une rentrée bien organisée<br><em>commence ici.</em></h2>
+        <p>Gérez les inscriptions, suivez les dossiers et gardez le contrôle sur la vie scolaire depuis un seul espace.</p>
+        <a class="dash-hero-cta" href="dossiers.html">Examiner les dossiers <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="dash-hero-art">
+        <img src="assets/inscrigab-school-hero.svg" alt="Illustration d'une école et de ses élèves" width="460" height="300">
+      </div>
+      <div class="dash-hero-shape" aria-hidden="true"></div>
+    </section>
+
+    <section class="dash-session" aria-label="Session d'inscription">
+      <div class="dash-session-icon" aria-hidden="true">↗</div>
+      <div class="dash-session-copy">
+        <strong>Session d’inscription</strong>
+        <p id="statut-session">Session : Chargement...</p>
+        <small>Ouvre la session pour permettre aux parents de déposer une demande dans ton établissement.</small>
+      </div>
+      <button type="button" id="btn-session" class="dash-session-button">Ouvrir la session d'inscription</button>
+    </section>
+
+    <section class="dash-section-heading">
+      <div>
+        <span class="dash-eyebrow">VUE D’ENSEMBLE</span>
+        <h2>Les chiffres de votre école</h2>
+      </div>
+      <span class="dash-live-note"><i></i> Données de l’établissement</span>
+    </section>
+
+    <div class="kpi-grid dash-kpis">
+      <div class="kpi kpi-bleu">
+        <span class="dash-kpi-icon">♧</span>
+        <small>ÉLÈVES INSCRITS</small>
+        <b id="total-inscrits">0</b>
+        <small class="dash-kpi-foot" id="inscrits-aujourdhui">+ 0 aujourd'hui</small>
+      </div>
+      <div class="kpi kpi-orange">
+        <span class="dash-kpi-icon">▤</span>
+        <small>DOSSIERS EN ATTENTE</small>
+        <b id="dossiers-attente">0</b>
+        <small class="dash-kpi-foot">À examiner</small>
+      </div>
+      <div class="kpi kpi-vert">
+        <span class="dash-kpi-icon">◈</span>
+        <small>ENCAISSÉ AUJOURD’HUI</small>
+        <b id="recettes">0 FCFA</b>
+        <small class="dash-kpi-foot" id="nb-paiements">+ 0 paiements</small>
+      </div>
+    </div>
+
+    <section class="dash-section-heading dash-modules-heading">
+      <div>
+        <span class="dash-eyebrow">ACCÈS RAPIDE</span>
+        <h2>Que souhaitez-vous faire ?</h2>
+      </div>
+    </section>
+    <div class="dash-action-grid">
+      <a class="dash-action-card dash-action-primary" href="dossiers.html">
+        <span class="dash-action-visual visual-inscriptions" aria-hidden="true"><span>✎</span></span>
+        <span class="dash-action-text"><strong>Inscriptions</strong><small>Traiter les nouvelles demandes</small></span>
+        <span class="dash-action-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="dash-action-card" href="eleves.html">
+        <span class="dash-action-visual visual-eleves" aria-hidden="true"><span>♙</span></span>
+        <span class="dash-action-text"><strong>Élèves</strong><small>Consulter les élèves inscrits</small></span>
+        <span class="dash-action-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="dash-action-card" href="classes.html">
+        <span class="dash-action-visual visual-classes" aria-hidden="true"><span>▦</span></span>
+        <span class="dash-action-text"><strong>Classes</strong><small>Organiser les classes</small></span>
+        <span class="dash-action-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="dash-action-card" href="notes.html">
+        <span class="dash-action-visual visual-notes" aria-hidden="true"><span>✦</span></span>
+        <span class="dash-action-text"><strong>Notes & bulletins</strong><small>Suivi des résultats scolaires</small></span>
+        <span class="dash-action-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="dash-action-card" href="paiements.html">
+        <span class="dash-action-visual visual-finance" aria-hidden="true"><span>₣</span></span>
+        <span class="dash-action-text"><strong>Gestion financière</strong><small>Paiements et scolarités</small></span>
+        <span class="dash-action-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="dash-action-card" href="parametres.html">
+        <span class="dash-action-visual visual-settings" aria-hidden="true"><span>⚙</span></span>
+        <span class="dash-action-text"><strong>Personnaliser l’école</strong><small>Modules et paramètres</small></span>
+        <span class="dash-action-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <section class="dash-recent">
+      <div class="dash-section-heading">
+        <div>
+          <span class="dash-eyebrow">ACTIVITÉ RÉCENTE</span>
+          <h2>Dernières inscriptions</h2>
+          <p class="dash-recent-subtitle">Les 10 derniers élèves de <strong id="nom-ecole-tableau">Mon école</strong></p>
+        </div>
+        <a class="dash-view-all" href="eleves.html">Voir tous les élèves <span aria-hidden="true">→</span></a>
+      </div>
+      <p id="message-vide" class="dash-empty-message">Aucune inscription pour l'instant. Ouvre la session pour que les parents puissent s'inscrire.</p>
+      <div class="dash-table-wrap">
+        <table id="table-inscriptions">
+          <thead><tr><th>NOM</th><th>PRÉNOM</th><th>CLASSE</th><th>STATUT</th><th></th></tr></thead>
+          <tbody id="corps-tableau"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

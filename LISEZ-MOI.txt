@@ -1,0 +1,64 @@
+INSCRIGAB — PROJET COMPLET (assemblé le 3 décembre 2026)
+
+CONTENU
+- Pages HTML à la racine + style.css + app.js (un seul fichier JavaScript pour tout le site).
+- app.js = ta dernière version (app_1.js, avec le filtre « année scolaire » des scolarités)
+  + le module « Notes et bulletins » (pages notes.html pour l'école, bulletins.html pour les parents).
+- supabase/migrations : abonnements/écoles (17 nov.), Notes et bulletins (1er déc.) et Notes et bulletins en deux modes (2 déc.).
+  Les trois sont déjà appliquées sur Supabase ; elles servent de sauvegarde et pour rejouer la base.
+- Notes et bulletins : primaire public = 5 paliers + compétences (Acquis / En cours / Non acquis) ; secondaire et privé = 3 trimestres + notes.
+  Le système se règle tout seul d'après le type et les niveaux de l'école ; si c'est ambigu, l'école choisit une seule fois.
+- documentation/ et sources-historiques/ : inventaire du backend et ancien code source (19 nov.).
+- LISEZ-MOI-REPRISE.txt et MISE_A_JOUR_ABONNEMENTS_ET_ECOLES.txt : notes d'origine.
+
+À VÉRIFIER AVANT DE METTRE EN LIGNE
+1. Dossier a-verifier/ : scolarite.html, payer-scolarite.html et recu-scolarite.html n'étaient dans
+   aucun de tes envois. Je les ai recréés avec le même modèle que tes autres pages. Si tu as déjà les
+   tiens sur GitHub, GARDE LES TIENS et ne copie pas ceux-ci.
+2. Les fonctions serveur (Edge Functions) inscription-parent et parent-document-upload ne sont pas
+   dans ce zip : leur code n'a jamais été fourni.
+3. Notes et bulletins : actif dans la base ; il faut activer le module « notes » pour l'école
+   (Paramètres > Mes modules) avant de l'utiliser.
+4. Aucun secret, mot de passe ou clé service_role dans ces fichiers. Garde-les hors du site.
+
+MISE EN LIGNE
+Copie le contenu du dossier projet (sans a-verifier, documentation, sources-historiques, supabase)
+dans ton dépôt GitHub : Cloudflare Pages redéploie tout seul.
+
+
+MISE À JOUR VISUELLE — 2 DÉCEMBRE 2026
+- dashboard.html : nouvel accueil directeur avec bannière illustrée, session d'inscription, KPIs, accès rapides et activité récente.
+- style.css : thème plus professionnel, cartes, navigation, responsive mobile et prise en compte des animations réduites.
+- assets/inscrigab-school-hero.svg : illustration locale intégrée (aucune dépendance à une image externe).
+- Les identifiants utilisés par app.js ont été conservés pour préserver les chargements de données et les actions existantes.
+- Cette mise à jour est frontend uniquement : aucune migration SQL ni modification Supabase.
+- Les liens Notes/Bulletins et Gestion financière sont affichés dans les accès rapides ; l'accès effectif reste contrôlé par les permissions/modules existants.
+
+
+======================================================================
+NOUVEAU (3 décembre) : ENSEIGNANTS, SAISIE PAR LES PROFESSEURS, VALIDATION DU DIRECTEUR
+======================================================================
+Circuit complet :
+ 1. Le directeur crée les enseignants (page enseignants.html) : il obtient pour chacun un LIEN PERSONNEL SECRET et un CODE à 6 chiffres.
+    Il envoie le lien par WhatsApp et donne le code séparément. Pas de compte, pas d'email obligatoire.
+ 2. Le directeur attribue des classes : « classe + matière » (secondaire) ou « classe entière » (maître de classe, primaire).
+    Il peut désigner un professeur principal (absences, conduite, appréciation).
+ 3. Le directeur ouvre la session (période) dans notes.html. Tant qu'elle n'est pas ouverte, l'enseignant ne peut rien saisir.
+ 4. L'enseignant ouvre son lien (prof.html), tape son code, voit seulement ses classes et matières, saisit (brouillon enregistrable,
+    copie de secours sur le téléphone si le réseau coupe), puis « Envoie au directeur » : sa saisie est alors verrouillée.
+ 5. Le directeur suit l'avancement (suivi-notes.html), valide ou renvoie chaque saisie pour correction.
+ 6. Quand tout est validé : fermer la période, publier, les parents voient le bulletin.
+
+Sécurité : le lien n'est jamais stocké (seulement son empreinte), 5 codes faux = blocage 15 minutes, le serveur revérifie à chaque appel
+(lien, code, attribution, session ouverte, école active, module actif), toute modification de note garde l'enseignant dans l'historique.
+Le directeur peut désactiver un accès ou générer un nouveau lien à tout moment.
+
+FICHIERS AJOUTÉS : prof.html, enseignants.html, suivi-notes.html (+ notes.html mis à jour), app.js (partie F).
+BASE DE DONNÉES (PAS ENCORE APPLIQUÉE EN PRODUCTION) :
+ - supabase/migrations/20261203_enseignants_saisie.sql : ajout seulement (4 tables, colonnes de traçabilité, fonctions)
+ - supabase/tests/20261203_tests_enseignants.sql : test complet qui s'annule tout seul (à lancer après la migration)
+ - supabase/rollback/20261203_rollback_enseignants.sql : retour arrière
+ORDRE : 1) appliquer la migration  2) lancer le test (le message doit contenir OK partout, aucun KO)  3) mettre en ligne les fichiers du site.
+À SAVOIR : le directeur peut encore saisir lui-même les notes (notes.html) ; ses saisies ne passent pas par la validation enseignant.
+PAS ENCORE FAIT : plusieurs évaluations par matière (devoir, interrogation, composition), bulletin PDF à en-tête officiel avec cachet,
+conseil de classe, statistiques, codes d'accès parents/élèves.
